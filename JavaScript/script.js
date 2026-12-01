@@ -21,13 +21,15 @@ const tabs = document.querySelectorAll('.tab');
             let partnerCards = document.querySelectorAll('.partner-card');
             partnerCards.forEach(card => card.classList.remove('active'));
 
-            // Show the selected partner card
-            document.getElementById('partner-' + index).classList.add('active');
+            // Show the selected partner card (only on pages that have partner cards)
+            const selectedCard = document.getElementById('partner-' + index);
+            if (!selectedCard) return;
+            selectedCard.classList.add('active');
 
             // Update button styles to indicate active selection
             let buttons = document.querySelectorAll('.company-button');
             buttons.forEach((button, i) => {
-                button.classList.remove('red');
+                button.classList.remove('red', 'white');
                 button.classList.add(i === index ? 'red' : 'white');
             });
         }
